@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Задания 7.1-7.5</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .task {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-title {
+            color: #2c3e50;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .task-description {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 3px solid #2196f3;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .output {
+            background: #1a202c;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #68d391;
+        }
+
+        .run-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .run-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .points {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .comment {
+            color: #718096;
+            font-style: italic;
+        }
+
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .number { color: #bd93f9; }
+        .function { color: #50fa7b; }
+        .variable { color: #8be9fd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Задания 7.1-7.5</h1>
+
+        <!-- Задание 7.1 -->
+        <div class="task">
+            <div class="task-title">Задание 7.1 <span class="points">(2 балла)</span></div>
+            <div class="task-description">
+                Создайте функцию printInfo, которая будет выводить информацию о человеке в формате "Name: &lt;имя&gt;, Age: &lt;возраст&gt;". 
+                Создайте объект person с двумя свойствами: name и age. Используйте метод call, чтобы вызвать функцию printInfo от имени объекта person.
+            </div>
+            
+            <div class="code-block">
+<span class="comment">// Функция для вывода информации о человеке</span>
+<span class="keyword">function</span> <span class="function">printInfo</span>() {
+    <span class="keyword">return</span> <span class="string">`Name: ${this.name}, Age: ${this.age}`</span>;
+}
+
+<span class="comment">// Создаем объект person</span>
+<span class="keyword">const</span> <span class="variable">person</span> = {
+    <span class="variable">name</span>: <span class="string">"Иван"</span>,
+    <span class="variable">age</span>: <span class="number">25</span>
+};
+
+<span class="comment">// Используем метод call для вызова функции от имени объекта person</span>
+<span class="keyword">const</span> <span class="variable">result</span> = <span class="variable">printInfo</span>.<span class="function">call</span>(<span class="variable">person</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">result</span>);
+            </div>
+            
+            <button class="run-button" onclick="runTask1()">Выполнить задание 7.1</button>
+            <div id="output1" class="output" style="display: none;"></div>
+        </div>
+
+        <!-- Задание 7.2 -->
+        <div class="task">
+            <div class="task-title">Задание 7.2 <span class="points">(3 балла)</span></div>
+            <div class="task-description">
+                Создайте функцию calculate, которая будет принимать три параметра: a, b и operator. 
+                Функция должна производить математическую операцию между a и b в зависимости от значения operator 
+                (может быть "+", "-", "*" или "/") и возвращать результат операции. 
+                Используйте метод apply, чтобы вызвать функцию calculate с передачей объекта со значениями a, b и operator 
+                в качестве первого аргумента и массива с тремя значениями [2, 3, "+"] в качестве второго аргумента.
+            </div>
+            
+            <div class="code-block">
+<span class="comment">// Функция для выполнения математических операций</span>
+<span class="keyword">function</span> <span class="function">calculate</span>(<span class="variable">a</span>, <span class="variable">b</span>, <span class="variable">operator</span>) {
+    <span class="keyword">switch</span> (<span class="variable">operator</span>) {
+        <span class="keyword">case</span> <span class="string">"+"</span>:
+            <span class="keyword">return</span> <span class="variable">a</span> + <span class="variable">b</span>;
+        <span class="keyword">case</span> <span class="string">"-"</span>:
+            <span class="keyword">return</span> <span class="variable">a</span> - <span class="variable">b</span>;
+        <span class="keyword">case</span> <span class="string">"*"</span>:
+            <span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;
+        <span class="keyword">case</span> <span class="string">"/"</span>:
+            <span class="keyword">return</span> <span class="variable">b</span> !== <span class="number">0</span> ? <span class="variable">a</span> / <span class="variable">b</span> : <span class="string">"Ошибка: деление на ноль"</span>;
+        <span class="keyword">default</span>:
+            <span class="keyword">return</span> <span class="string">"Неизвестный оператор"</span>;
+    }
+}
+
+<span class="comment">// Создаем объект для контекста (хотя в данном случае this не используется)</span>
+<span class="keyword">const</span> <span class="variable">context</span> = { <span class="variable">description</span>: <span class="string">"Калькулятор"</span> };
+
+<span class="comment">// Используем метод apply для вызова функции</span>
+<span class="keyword">const</span> <span class="variable">result</span> = <span class="variable">calculate</span>.<span class="function">apply</span>(<span class="variable">context</span>, [<span class="number">2</span>, <span class="number">3</span>, <span class="string">"+"</span>]);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Результат: ${result}`</span>);
+
+<span class="comment">// Дополнительные примеры</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`2 - 3 = ${calculate.apply(context, [2, 3, "-"])}`</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`2 * 3 = ${calculate.apply(context, [2, 3, "*"])}`</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`6 / 3 = ${calculate.apply(context, [6, 3, "/"])}`</span>);
+            </div>
+            
+            <button class="run-button" onclick="runTask2()">Выполнить задание 7.2</button>
+            <div id="output2" class="output" style="display: none;"></div>
+        </div>
+
+        <!-- Задание 7.3 -->
+        <div class="task">
+            <div class="task-title">Задание 7.3 <span class="points">(5 баллов)</span></div>
+            <div class="task-description">
+                Есть массив объектов, представляющих собой пользователей, каждый из которых имеет свойство age (возраст). 
+                Создайте новый массив, содержащий только тех пользователей, чей возраст больше или равен 18. 
+                Затем создайте новый массив, содержащий только свойства name (имя) каждого пользователя.
+            </div>
+            
+            <div class="code-block">
+<span class="comment">// Исходный массив пользователей</span>
+<span class="keyword">const</span> <span class="variable">users</span> = [
+    { <span class="variable">name</span>: <span class="string">"Анна"</span>, <span class="variable">age</span>: <span class="number">17</span> },
+    { <span class="variable">name</span>: <span class="string">"Петр"</span>, <span class="variable">age</span>: <span class="number">25</span> },
+    { <span class="variable">name</span>: <span class="string">"Мария"</span>, <span class="variable">age</span>: <span class="number">16</span> },
+    { <span class="variable">name</span>: <span class="string">"Алексей"</span>, <span class="variable">age</span>: <span class="number">30</span> },
+    { <span class="variable">name</span>: <span class="string">"София"</span>, <span class="variable">age</span>: <span class="number">22</span> },
+    { <span class="variable">name</span>: <span class="string">"Максим"</span>, <span class="variable">age</span>: <span class="number">15</span> }
+];
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Исходный массив пользователей:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">users</span>);
+
+<span class="comment">// Фильтруем пользователей старше или равных 18 лет</span>
+<span class="keyword">const</span> <span class="variable">adultUsers</span> = <span class="variable">users</span>.<span class="function">filter</span>(<span class="variable">user</span> => <span class="variable">user</span>.<span class="variable">age</span> >= <span class="number">18</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Пользователи 18+ лет:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">adultUsers</span>);
+
+<span class="comment">// Извлекаем только имена взрослых пользователей</span>
+<span class="keyword">const</span> <span class="variable">adultNames</span> = <span class="variable">adultUsers</span>.<span class="function">map</span>(<span class="variable">user</span> => <span class="variable">user</span>.<span class="variable">name</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Имена взрослых пользователей:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">adultNames</span>);
+
+<span class="comment">// Альтернативный способ - цепочка методов</span>
+<span class="keyword">const</span> <span class="variable">adultNamesChain</span> = <span class="variable">users</span>
+    .<span class="function">filter</span>(<span class="variable">user</span> => <span class="variable">user</span>.<span class="variable">age</span> >= <span class="number">18</span>)
+    .<span class="function">map</span>(<span class="variable">user</span> => <span class="variable">user</span>.<span class="variable">name</span>);
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Результат цепочки методов:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">adultNamesChain</span>);
+            </div>
+            
+            <button class="run-button" onclick="runTask3()">Выполнить задание 7.3</button>
+            <div id="output3" class="output" style="display: none;"></div>
+        </div>
+
+        <!-- Задание 7.4 -->
+        <div class="task">
+            <div class="task-title">Задание 7.4 <span class="points">(5 баллов)</span></div>
+            <div class="task-description">
+                Создайте функцию setFullName, которая будет устанавливать свойство fullName у переданного ей объекта. 
+                Используйте метод bind, чтобы создать новую функцию setPersonFullName, которая будет устанавливать fullName 
+                для объекта person из предыдущего примера. Вызовите setPersonFullName с параметром "John Smith" 
+                и убедитесь, что свойство fullName объекта person было изменено соответствующим образом.
+            </div>
+            
+            <div class="code-block">
+<span class="comment">// Функция для установки полного имени</span>
+<span class="keyword">function</span> <span class="function">setFullName</span>(<span class="variable">fullName</span>) {
+    <span class="keyword">this</span>.<span class="variable">fullName</span> = <span class="variable">fullName</span>;
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Установлено полное имя: ${fullName}`</span>);
+}
+
+<span class="comment">// Объект person из предыдущего примера</span>
+<span class="keyword">const</span> <span class="variable">person</span> = {
+    <span class="variable">name</span>: <span class="string">"Иван"</span>,
+    <span class="variable">age</span>: <span class="number">25</span>
+};
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Объект person до изменения:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">person</span>);
+
+<span class="comment">// Используем метод bind для создания новой функции</span>
+<span class="keyword">const</span> <span class="variable">setPersonFullName</span> = <span class="variable">setFullName</span>.<span class="function">bind</span>(<span class="variable">person</span>);
+
+<span class="comment">// Вызываем привязанную функцию</span>
+<span class="variable">setPersonFullName</span>(<span class="string">"John Smith"</span>);
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Объект person после изменения:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">person</span>);
+
+<span class="comment">// Дополнительный пример с другим именем</span>
+<span class="variable">setPersonFullName</span>(<span class="string">"Иван Иванович Иванов"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Финальное состояние объекта:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">person</span>);
+            </div>
+            
+            <button class="run-button" onclick="runTask4()">Выполнить задание 7.4</button>
+            <div id="output4" class="output" style="display: none;"></div>
+        </div>
+
+        <!-- Задание 7.5 -->
+        <div class="task">
+            <div class="task-title">Задание 7.5 <span class="points">(без указания баллов)</span></div>
+            <div class="task-description">
+                Напишите функцию, которая принимает массив чисел и возвращает новый массив, 
+                содержащий только уникальные числа, отсортированные в порядке возрастания.
+            </div>
+            
+            <div class="code-block">
+<span class="comment">// Функция для получения уникальных чисел в порядке возрастания</span>
+<span class="keyword">function</span> <span class="function">getUniqueNumbersSorted</span>(<span class="variable">numbers</span>) {
+    <span class="comment">// Проверяем, что передан массив</span>
+    <span class="keyword">if</span> (!<span class="variable">Array</span>.<span class="function">isArray</span>(<span class="variable">numbers</span>)) {
+        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="variable">Error</span>(<span class="string">"Аргумент должен быть массивом"</span>);
+    }
+    
+    <span class="comment">// Способ 1: Используем Set для удаления дубликатов и sort для сортировки</span>
+    <span class="keyword">const</span> <span class="variable">uniqueNumbers</span> = [...<span class="keyword">new</span> <span class="variable">Set</span>(<span class="variable">numbers</span>)].<span class="function">sort</span>((<span class="variable">a</span>, <span class="variable">b</span>) => <span class="variable">a</span> - <span class="variable">b</span>);
+    
+    <span class="keyword">return</span> <span class="variable">uniqueNumbers</span>;
+}
+
+<span class="comment">// Альтернативная функция с использованием filter</span>
+<span class="keyword">function</span> <span class="function">getUniqueNumbersSortedAlt</span>(<span class="variable">numbers</span>) {
+    <span class="keyword">return</span> <span class="variable">numbers</span>
+        .<span class="function">filter</span>((<span class="variable">num</span>, <span class="variable">index</span>, <span class="variable">arr</span>) => <span class="variable">arr</span>.<span class="function">indexOf</span>(<span class="variable">num</span>) === <span class="variable">index</span>) <span class="comment">// Удаляем дубликаты</span>
+        .<span class="function">sort</span>((<span class="variable">a</span>, <span class="variable">b</span>) => <span class="variable">a</span> - <span class="variable">b</span>); <span class="comment">// Сортируем по возрастанию</span>
+}
+
+<span class="comment">// Тестовые данные</span>
+<span class="keyword">const</span> <span class="variable">testNumbers</span> = [<span class="number">5</span>, <span class="number">3</span>, <span class="number">8</span>, <span class="number">3</span>, <span class="number">1</span>, <span class="number">9</span>, <span class="number">5</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">1</span>, <span class="number">7</span>];
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Исходный массив:"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">testNumbers</span>);
+
+<span class="comment">// Тестируем первый способ</span>
+<span class="keyword">const</span> <span class="variable">result1</span> = <span class="function">getUniqueNumbersSorted</span>(<span class="variable">testNumbers</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Результат (Set):"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">result1</span>);
+
+<span class="comment">// Тестируем альтернативный способ</span>
+<span class="keyword">const</span> <span class="variable">result2</span> = <span class="function">getUniqueNumbersSortedAlt</span>(<span class="variable">testNumbers</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Результат (filter):"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">result2</span>);
+
+<span class="comment">// Дополнительные тесты</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Тест с отрицательными числами:"</span>);
+<span class="keyword">const</span> <span class="variable">testNegative</span> = [-<span class="number">3</span>, <span class="number">5</span>, -<span class="number">1</span>, <span class="number">2</span>, -<span class="number">3</span>, <span class="number">0</span>, <span class="number">5</span>];
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">getUniqueNumbersSorted</span>(<span class="variable">testNegative</span>));
+            </div>
+            
+            <button class="run-button" onclick="runTask5()">Выполнить задание 7.5</button>
+            <div id="output5" class="output" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Задание 7.1
+        function runTask1() {
+            const output = document.getElementById('output1');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            function printInfo() {
+                return `Name: ${this.name}, Age: ${this.age}`;
+            }
+
+            const person = {
+                name: "Иван",
+                age: 25
+            };
+
+            const result = printInfo.call(person);
+            
+            output.innerHTML = `
+                <div>Создан объект person: ${JSON.stringify(person)}</div>
+                <div>Результат вызова printInfo.call(person):</div>
+                <div><strong>${result}</strong></div>
+            `;
+        }
+
+        // Задание 7.2
+        function runTask2() {
+            const output = document.getElementById('output2');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            function calculate(a, b, operator) {
+                switch (operator) {
+                    case "+":
+                        return a + b;
+                    case "-":
+                        return a - b;
+                    case "*":
+                        return a * b;
+                    case "/":
+                        return b !== 0 ? a / b : "Ошибка: деление на ноль";
+                    default:
+                        return "Неизвестный оператор";
+                }
+            }
+
+            const context = { description: "Калькулятор" };
+            const result1 = calculate.apply(context, [2, 3, "+"]);
+            const result2 = calculate.apply(context, [2, 3, "-"]);
+            const result3 = calculate.apply(context, [2, 3, "*"]);
+            const result4 = calculate.apply(context, [6, 3, "/"]);
+
+            output.innerHTML = `
+                <div>Результат calculate.apply(context, [2, 3, "+"]): <strong>${result1}</strong></div>
+                <div>Результат calculate.apply(context, [2, 3, "-"]): <strong>${result2}</strong></div>
+                <div>Результат calculate.apply(context, [2, 3, "*"]): <strong>${result3}</strong></div>
+                <div>Результат calculate.apply(context, [6, 3, "/"]): <strong>${result4}</strong></div>
+            `;
+        }
+
+        // Задание 7.3
+        function runTask3() {
+            const output = document.getElementById('output3');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            const users = [
+                { name: "Анна", age: 17 },
+                { name: "Петр", age: 25 },
+                { name: "Мария", age: 16 },
+                { name: "Алексей", age: 30 },
+                { name: "София", age: 22 },
+                { name: "Максим", age: 15 }
+            ];
+
+            const adultUsers = users.filter(user => user.age >= 18);
+            const adultNames = adultUsers.map(user => user.name);
+            const adultNamesChain = users
+                .filter(user => user.age >= 18)
+                .map(user => user.name);
+
+            output.innerHTML = `
+                <div><strong>Исходный массив:</strong></div>
+                <div>${JSON.stringify(users, null, 2)}</div>
+                <div><strong>Пользователи 18+ лет:</strong></div>
+                <div>${JSON.stringify(adultUsers, null, 2)}</div>
+                <div><strong>Имена взрослых пользователей:</strong></div>
+                <div>[${adultNames.map(name => `"${name}"`).join(', ')}]</div>
+                <div><strong>Результат цепочки методов:</strong></div>
+                <div>[${adultNamesChain.map(name => `"${name}"`).join(', ')}]</div>
+            `;
+        }
+
+        // Задание 7.4
+        function runTask4() {
+            const output = document.getElementById('output4');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            function setFullName(fullName) {
+                this.fullName = fullName;
+                return `Установлено полное имя: ${fullName}`;
+            }
+
+            const person = {
+                name: "Иван",
+                age: 25
+            };
+
+            const personBefore = JSON.stringify(person);
+            
+            const setPersonFullName = setFullName.bind(person);
+            const message1 = setPersonFullName("John Smith");
+            const personAfter1 = JSON.stringify(person);
+            
+            const message2 = setPersonFullName("Иван Иванович Иванов");
+            const personFinal = JSON.stringify(person);
+
+            output.innerHTML = `
+                <div><strong>Объект person до изменения:</strong></div>
+                <div>${personBefore}</div>
+                <div><strong>Вызов setPersonFullName("John Smith"):</strong></div>
+                <div>${message1}</div>
+                <div><strong>Объект person после изменения:</strong></div>
+                <div>${personAfter1}</div>
+                <div><strong>Вызов setPersonFullName("Иван Иванович Иванов"):</strong></div>
+                <div>${message2}</div>
+                <div><strong>Финальное состояние объекта:</strong></div>
+                <div>${personFinal}</div>
+            `;
+        }
+
+        // Задание 7.5
+        function runTask5() {
+            const output = document.getElementById('output5');
+            output.style.display = 'block';
+            output.innerHTML = '';
+            
+            function getUniqueNumbersSorted(numbers) {
+                if (!Array.isArray(numbers)) {
+                    throw new Error("Аргумент должен быть массивом");
+                }
+                
+                const uniqueNumbers = [...new Set(numbers)].sort((a, b) => a - b);
+                return uniqueNumbers;
+            }
+
+            function getUniqueNumbersSortedAlt(numbers) {
+                return numbers
+                    .filter((num, index, arr) => arr.indexOf(num) === index)
+                    .sort((a, b) => a - b);
+            }
+
+            const testNumbers = [5, 3, 8, 3, 1, 9, 5, 2, 8, 1, 7];
+            const result1 = getUniqueNumbersSorted(testNumbers);
+            const result2 = getUniqueNumbersSortedAlt(testNumbers);
+            
+            const testNegative = [-3, 5, -1, 2, -3, 0, 5];
+            const resultNegative = getUniqueNumbersSorted(testNegative);
+            
+            const testEmpty = [];
+            const resultEmpty = getUniqueNumbersSorted(testEmpty);
+            
+            const testSingle = [42, 42, 42];
+            const resultSingle = getUniqueNumbersSorted(testSingle);
+
+            output.innerHTML = `
+                <div><strong>Исходный массив:</strong></div>
+                <div>[${testNumbers.join(', ')}]</div>
+                <div><strong>Результат (Set):</strong></div>
+                <div>[${result1.join(', ')}]</div>
+                <div><strong>Результат (filter):</strong></div>
+                <div>[${result2.join(', ')}]</div>
+                <div><strong>Тест с отрицательными числами [${testNegative.join(', ')}]:</strong></div>
+                <div>[${resultNegative.join(', ')}]</div>
+                <div><strong>Тест с пустым массивом:</strong></div>
+                <div>[${resultEmpty.join(', ')}]</div>
+                <div><strong>Тест с одинаковыми числами [${testSingle.join(', ')}]:</strong></div>
+                <div>[${resultSingle.join(', ')}]</div>
+            `;
+        }
+
+        // Функция для запуска всех заданий
+        function runAllTasks() {
+            runTask1();
+            runTask2();
+            runTask3();
+            runTask4();
+            runTask5();
+        }
+    </script>
+</body>
+</html>
